@@ -1,0 +1,7 @@
+@font-face { font-family: "Geist"; src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* Penn State navy and Pugh blue. Orange is reserved for runs that broke their budget. */
+:root {
+  --face: "Geist", system-ui, sans-serif;
+  --bg: #041e42; --panel: #0b2a55; --wash: #12356a; --ink: #f3f7fc; --soft: #a9bfda; --line: #24477a; --line-strong: #47699b;
+  --accent: #96bee6; --on-accent: #041e42; --over: #ff9a52;
+}

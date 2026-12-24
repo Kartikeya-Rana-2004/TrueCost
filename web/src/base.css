@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+/* Project themes (theme.css) set the raw variables. The names on the left are
+   the ones Evil Charts, beUI and UI Arc read. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--panel);
+  --color-popover: var(--panel);
+  --color-popover-foreground: var(--ink);
+  --color-muted: var(--wash);
+  --color-muted-foreground: var(--soft);
+  --color-border: var(--line);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--on-accent);
+  --color-ring: var(--accent);
+  --font-sans: var(--face);
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  /* beUI easings */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+  /* AffectUI */
+  --aui-ink: var(--ink); --aui-muted: var(--soft); --aui-border: var(--line); --aui-surface: var(--panel);
+  --aui-subtle: var(--wash); --aui-focus: var(--accent);
+  /* UI Arc */
+  --foreground: var(--ink); --surface: var(--panel); --surface-muted: var(--wash); --border: var(--line); --border-subtle: var(--line);
+  --text-secondary: var(--soft); --text-muted: var(--soft); --accent-soft: var(--wash); --link-accent: var(--accent); --control-on: var(--accent);
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --radius-control: 8px; --radius-panel: 10px;
+  --duration-instant: 80ms; --duration-fast: 160ms; --duration-standard: 240ms; --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Transitions.dev: text states swap */
+  --text-swap-dur: 150ms; --text-swap-translate-y: 4px; --text-swap-blur: 2px; --text-swap-ease: ease-in-out;
+}
+
+* { border-color: var(--line); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--face); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; }
+.link { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); transition: text-decoration-color 160ms; }
+.link:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+.wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+.num { font-variant-numeric: tabular-nums; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.1rem; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink); transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background 160ms; }
+.btn:hover { background: var(--wash); }
+.btn:active { transform: scale(0.97); }
+.btn-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn-main:hover { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.t-text-swap { display: inline-block; transition: transform var(--text-swap-dur) var(--text-swap-ease), filter var(--text-swap-dur) var(--text-swap-ease), opacity var(--text-swap-dur) var(--text-swap-ease); }
+.t-text-swap.is-exit { transform: translateY(calc(var(--text-swap-translate-y) * -1)); filter: blur(var(--text-swap-blur)); opacity: 0; }
+.t-text-swap.is-enter-start { transform: translateY(var(--text-swap-translate-y)); filter: blur(var(--text-swap-blur)); opacity: 0; transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* AffectUI controls: use the page's typeface and a comfortable reading size. */
+[class^="ui-segc"], [class^="ui-selc"], [class*=" ui-segc"], [class*=" ui-selc"] { font-family: inherit; }
+.ui-segc { --ui-segc-fs: 1rem !important; --ui-segc-h: 44px !important; }
+.ui-selc { font-size: 1rem; }
+.dark .ui-tclc, .dark .ui-codec { --ui-tclc-code: var(--bg); --ui-codec-bg: var(--bg); }

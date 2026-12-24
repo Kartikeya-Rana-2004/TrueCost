@@ -1,10 +1,4 @@
-# TrueCost: AI-Agent Token Usage & Calibrated Budget Predictor
-
-[![Live Playground](https://img.shields.io/badge/Live%20Playground-GitHub%20Pages-8b5cf6?style=for-the-badge&logo=google-chrome)](https://kartikeya-rana-2004.github.io/TrueCost/)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python)](https://www.python.org/)
-[![HPC Infrastructure](https://img.shields.io/badge/HPC-Penn%20State%20Roar%20Slurm-indigo?style=for-the-badge)](https://www.icds.psu.edu/computing-services/roar/)
-[![Empirical Coverage](https://img.shields.io/badge/Coverage-95.33%25%20Calibrated-emerald?style=for-the-badge)](https://kartikeya-rana-2004.github.io/TrueCost/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+# TrueCost: token budgets for AI agents
 
 ### Predict AI-agent token usage before execution. Compare it with what actually happened.
 
@@ -12,11 +6,11 @@ TrueCost is a Penn State DS 440 capstone system studying how task characteristic
 
 An agent can make several model requests and tool calls before finishing a task. TrueCost estimates **cumulative input and output tokens across that execution**, using information available before the task starts. Its point estimate supports planning; its upper budget addresses the separate question of how much capacity to reserve.
 
-👉 **Try the Live Interactive Token Predictor & Budget Playground:** [**https://kartikeya-rana-2004.github.io/TrueCost/**](https://kartikeya-rana-2004.github.io/TrueCost/)
+**[Compare predicted and actual usage for all 1,800 test runs](https://kartikeya-rana-2004.github.io/TrueCost/)**
 
 **Stack:** Python · scikit-learn · pandas · NumPy · SciPy · joblib · SQLite · Linux/Bash · Slurm · Ollama · Qwen2.5-Coder 7B/14B
 
-[Live Dashboard](https://kartikeya-rana-2004.github.io/TrueCost/) · [Final evaluation](ml_work/FINAL_REPORT.md) · [Frozen V1 release](releases/v1.0.0/) · [V2 research](ml_v2/README.md) · [Feedback module](truecost_feedback/README.md) · [Collection methods](docs/TrueCost_Final_Methods_Report.docx)
+[Results page](https://kartikeya-rana-2004.github.io/TrueCost/) · [Final evaluation](ml_work/FINAL_REPORT.md) · [Frozen V1 release](releases/v1.0.0/) · [V2 research](ml_v2/README.md) · [Feedback module](truecost_feedback/README.md) · [Collection methods](docs/TrueCost_Final_Methods_Report.docx)
 
 ## Current status
 
@@ -26,7 +20,7 @@ An agent can make several model requests and tool calls before finishing a task.
 | V1 point predictor and calibrated budget | Frozen; final confirmation evaluation complete |
 | V2 feature and execution-risk experiments | Exploratory; no replacement for V1 promoted |
 | Completion feedback | SQLite ledger, validation, reports, export, and predictor adapter implemented |
-| Interactive web simulator & budget playground | **Live on GitHub Pages** |
+| Results page | Shows the saved confirmation runs; it does not predict new tasks |
 
 ## Results
 
@@ -46,6 +40,19 @@ The frozen V1 model was evaluated once on **1,800 complete runs from 450 unseen 
 Joint coverage means that every model/seed run for a task stayed within its respective budget. The observed 91.56% exceeded the prespecified 90% target in this sample. It is workload-specific empirical evidence; it does not establish universal or family-conditional coverage.
 
 Large errors remain important. For the 176 confirmation runs consuming at least 5,241 tokens, MAE was 1,414.09 tokens. Coding, ideation, and tabular reasoning had joint coverage below 90%. See the [full report](ml_work/FINAL_REPORT.md) and [machine-readable metrics](ml_work/confirmation_evaluation/confirmation_metrics.csv) for family and model breakdowns.
+
+Joint coverage by task family, from the same runs:
+
+| Family | Task groups fully within budget |
+|---|---:|
+| Grounded question answering | 98.7% |
+| Summarization | 98.3% |
+| Extraction | 96.7% |
+| Math | 92.0% |
+| Classification | 90.0% |
+| Tabular reasoning | 85.0% |
+| Coding | 83.3% |
+| Ideation | 73.3% |
 
 ## How it works
 
@@ -150,14 +157,27 @@ This adapter records predictions; the task runner must separately execute the ta
 - Purposive sampling and deterministic partitioning limit distribution-free interpretations of calibration.
 - Post-execution telemetry supports diagnostics and evaluation; it must never become a pre-execution predictor.
 - Raw Roar traces and the complete original collection environment are not bundled. Local files do not establish current remote job status.
-- A dashboard, automatic runner hooks, and automatic retraining remain future work.
+- A dashboard for new runs, automatic runner hooks, and automatic retraining remain future work.
 
 ## Next steps
 
 - Connect completion recording to the runner's finalization and failure-handling paths.
-- Build a dashboard for predicted versus actual usage and budget exceedance.
+- Extend the results page to new runs from the feedback ledger.
 - Collect fresh task groups focused on rare output-ceiling and execution-limit behavior, with separate calibration and untouched evaluation samples.
 - Evaluate better pre-execution descriptors while preserving the frozen V1 evidence.
+
+## Rebuild the page
+
+`index.html` is one self-contained file built from `web/`. Edit the source in `web/src`, not `index.html`.
+
+```bash
+python scripts/export_site_data.py   # recalculates the page's data and checks it against ml_work
+cd web
+npm install
+npm run build     # writes ../index.html
+```
+
+Third-party components and fonts are listed in [web/THIRD_PARTY.md](web/THIRD_PARTY.md).
 
 ## Project context and licensing
 
