@@ -2,7 +2,7 @@ import { animate, useReducedMotion } from "motion/react";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { MenuIcon } from "@/components/kobra/menu-icon";
 import { Swap } from "@/ui/swap";
-import { file, PORTFOLIO, REPO } from "@/ui/kit";
+import { file, PORTFOLIO, REPLAY, REPO } from "@/ui/kit";
 import { posters } from "./posters";
 import "./menu.css";
 
@@ -10,7 +10,7 @@ const LINKS = [
   { id: "top", name: "Dashboard" }, { id: "results", name: "Results" }, { id: "accuracy", name: "Accuracy" },
   { id: "savings", name: "Savings" }, { id: "method", name: "Method" }, { id: "numbers", name: "All numbers" },
 ];
-const SMALL = [["All my projects", PORTFOLIO], ["GitHub", "https://github.com/Kartikeya-Rana-2004"], ["LinkedIn", "https://linkedin.com/in/kartikeyarana2004"], ["Email", "mailto:kartikeyarana2004@gmail.com"]];
+const SMALL = [["Watch recorded runs", REPLAY], ["All my projects", PORTFOLIO], ["GitHub", "https://github.com/Kartikeya-Rana-2004"], ["LinkedIn", "https://linkedin.com/in/kartikeyarana2004"], ["Email", "mailto:kartikeyarana2004@gmail.com"]];
 
 /** The page tips away and drops, and the menu that was behind it swings into place. */
 export function Shell({ children }: { children: ReactNode }) {

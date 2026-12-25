@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 export const PORTFOLIO = "https://kartikeya-rana.kartikeya-rana-portfolio.workers.dev/";
 export const REPO = "https://github.com/Kartikeya-Rana-2004/TrueCost";
+export const REPLAY = "https://kartikeya-rana-2004.github.io/truecost-prototype/";
 export const file = (path: string) => `${REPO}/blob/main/${path}`;
 
 export function Section({ title, lead, children, id }: { title: string; lead?: ReactNode; children: ReactNode; id?: string }) {

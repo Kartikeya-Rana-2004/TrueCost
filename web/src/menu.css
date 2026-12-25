@@ -46,7 +46,7 @@ html[data-menu] .menu { visibility: visible; }
   .menu-in { grid-template-columns: 1fr; align-content: center; gap: 1.6rem; }
   .menu-pic { height: 24vh; aspect-ratio: 7 / 5; }
   .menu-pic svg { object-fit: cover; }
-  .menu-small { display: grid; grid-template-columns: 1fr 1fr; }
+  .menu-small { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 2rem; }
   .menu-small a { min-height: 44px; line-height: 44px; }
   .menu-foot { grid-template-columns: 1fr; } .menu-foot span { display: none; }
 }

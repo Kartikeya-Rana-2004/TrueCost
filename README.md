@@ -10,7 +10,7 @@ An agent can make several model requests and tool calls before finishing a task.
 
 **Stack:** Python · scikit-learn · pandas · NumPy · SciPy · joblib · SQLite · Linux/Bash · Slurm · Ollama · Qwen2.5-Coder 7B/14B
 
-[Results page](https://kartikeya-rana-2004.github.io/TrueCost/) · [Final evaluation](ml_work/FINAL_REPORT.md) · [Frozen V1 release](releases/v1.0.0/) · [V2 research](ml_v2/README.md) · [Feedback module](truecost_feedback/README.md) · [Collection methods](docs/TrueCost_Final_Methods_Report.docx)
+[Results page](https://kartikeya-rana-2004.github.io/TrueCost/) · [Demo that replays recorded runs](https://kartikeya-rana-2004.github.io/truecost-prototype/) · [Final evaluation](ml_work/FINAL_REPORT.md) · [Frozen V1 release](releases/v1.0.0/) · [V2 research](ml_v2/README.md) · [Feedback module](truecost_feedback/README.md) · [Collection methods](docs/TrueCost_Final_Methods_Report.docx)
 
 ## Current status
 

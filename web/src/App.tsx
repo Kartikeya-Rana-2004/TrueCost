@@ -11,7 +11,7 @@ import { all, asked, broken, devMiss, int, interval, kinds, kindStats, limits, M
 import { Curve, Flow, Histogram, Reliability, Scatter, spreadOf, worst } from "./charts";
 import { Dashboard } from "./Dashboard";
 import { Shell } from "./Menu";
-import { BLUE, file, GRAY, Key, ORANGE, Panel, PanelHead, PORTFOLIO, Read, REPO, Section } from "./ui/kit";
+import { BLUE, file, GRAY, Key, ORANGE, Panel, PanelHead, PORTFOLIO, Read, REPLAY, REPO, Section } from "./ui/kit";
 import "./page.css";
 
 const example = RUNS.find((r) => asked[r.task].includes("best food to try in Singapore") && r.model === 1)!;
@@ -26,7 +26,7 @@ export default function App() {
         <div className="wrap pt-32 sm:pt-40">
           <h1 tabIndex={-1} className="m-0 text-[clamp(2.1rem,4.4vw,3.25rem)] leading-[1.16] font-normal tracking-[-0.035em] outline-none">Meet TrueCost<br /><span className="text-[#929295]">Token budgets for AI agents</span></h1>
           <p className="mt-6 mb-0 max-w-[56ch] text-[1.125rem] text-(--soft)">AI agents read and write text in small chunks called tokens, and every token takes computing time. TrueCost predicts how many a job will need and sets a limit before it starts.</p>
-          <p className="mt-9 mb-0 flex flex-wrap items-center gap-x-8 gap-y-3"><a className="btn btn-main" href="#results">See the results</a><a className="link inline-flex min-h-11 items-center text-(--soft)" href="#words">What the words mean</a></p>
+          <p className="mt-9 mb-0 flex flex-wrap items-center gap-x-8 gap-y-3"><a className="btn btn-main" href="#results">See the results</a><a className="link inline-flex min-h-11 items-center" href={REPLAY}>Watch recorded runs</a><a className="link inline-flex min-h-11 items-center text-(--soft)" href="#words">What the words mean</a></p>
         </div>
         <div className="wrap mt-16 sm:mt-20"><Dashboard /></div>
 
