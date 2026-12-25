@@ -54,6 +54,18 @@ Joint coverage by task family, from the same runs:
 | Coding | 83.3% |
 | Ideation | 73.3% |
 
+## Is a predicted budget worth it?
+
+[`policy/compare_budgets.py`](policy/compare_budgets.py) sets limits in three ways. Each picks its limits from the 450 calibration tasks with the same rule, then is scored on the 450 confirmation tasks.
+
+| Limit | Tokens reserved per run | Tasks with all four runs inside |
+|---|---:|---:|
+| One cap for every run (6,080) | 6,080 | 90.9% |
+| One cap for each kind of task | 3,792 | 93.1% |
+| TrueCost | 2,593 | 91.6% |
+
+The runs used 1,812 tokens on average. TrueCost reserves 57% less than one cap and keeps slightly more tasks inside. A cap per kind of task is safer than TrueCost by 1.6 points and reserves 46% more. This comparison was added after the confirmation evaluation, so it describes these tasks and isn't a second final test.
+
 ## How it works
 
 1. **Collect controlled executions.** Run local Qwen2.5-Coder models through a bounded six-request controller on Roar, using Slurm jobs and sharded assignments.
@@ -88,6 +100,7 @@ V2 investigates the expensive-run tail through trace diagnostics, feature ablati
 | [`ml_v2/`](ml_v2/) | Exploratory diagnostics, model comparisons, and next collection plan |
 | [`ml_v2/pilot_kit/`](ml_v2/pilot_kit/) | Roar collection templates, selected tasks, tests, and provenance |
 | [`truecost_feedback/`](truecost_feedback/) | SQLite prediction/outcome ledger and frozen-predictor adapter |
+| [`policy/`](policy/) | Comparison of ways to set a budget, and an export of the frozen models for a web page |
 | [`docs/`](docs/) | Data-collection methods documentation |
 | [`legacy/capstone_data_pipeline/`](legacy/capstone_data_pipeline/) | Earlier public-dataset ingestion work, retained as project history |
 | [`SNAPSHOT_MANIFEST.json`](SNAPSHOT_MANIFEST.json) | Inventory of the prepared project snapshot |

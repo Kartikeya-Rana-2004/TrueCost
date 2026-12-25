@@ -1,0 +1,33 @@
+{
+  "target_tasks_inside": 0.9,
+  "tokens_used": 1812,
+  "one_cap": {
+    "cap": 6080,
+    "runs_inside": 0.9267,
+    "tasks_inside": 0.9089,
+    "tokens_reserved": 6080,
+    "tokens_reserved_and_unused": 4426
+  },
+  "by_kind": {
+    "caps": {
+      "classification": 318,
+      "coding": 6855,
+      "extraction": 810,
+      "grounded_qa": 811,
+      "ideation": 538,
+      "math": 7110,
+      "summarization": 8283,
+      "tabular": 5430
+    },
+    "runs_inside": 0.9511,
+    "tasks_inside": 0.9311,
+    "tokens_reserved": 3792,
+    "tokens_reserved_and_unused": 2057
+  },
+  "truecost": {
+    "runs_inside": 0.9533,
+    "tasks_inside": 0.9156,
+    "tokens_reserved": 2593,
+    "tokens_reserved_and_unused": 860
+  }
+}
