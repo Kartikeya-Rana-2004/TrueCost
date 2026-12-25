@@ -1,7 +1,9 @@
 @font-face { font-family: "Geist"; src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-/* Penn State navy and Pugh blue. Orange is reserved for runs that broke their budget. */
+/* Near-black page, soft gray panels, white and gray words. Blue is tokens used, orange is a broken budget. */
 :root {
   --face: "Geist", system-ui, sans-serif;
-  --bg: #041e42; --panel: #0b2a55; --wash: #12356a; --ink: #f3f7fc; --soft: #a9bfda; --line: #24477a; --line-strong: #47699b;
-  --accent: #96bee6; --on-accent: #041e42; --over: #ff9a52;
+  --bg: #090909; --panel: #131313; --wash: #1c1c1d; --ink: #f7f7f7; --soft: #a0a0a3; --line: #232325; --line-strong: #3a3a3d;
+  --accent: #4a72ea; --accent-deep: #2c459a; --on-accent: #ffffff; --over: #e8743b; --spare: #3b3d42; --good: #6fbf97;
 }
+body { color-scheme: dark; }
+h1, h2, h3 { font-weight: 450; }

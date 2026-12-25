@@ -4,11 +4,21 @@
 
 - [AffectUI](https://github.com/flohoeller/affectui), in `src/components/affectui`. Copyright (c) 2026 Florian Höller (adfects)
 - [beUI](https://beui.dev), in `src/components/motion`. Copyright (c) 2026 Saurabh Chauhan
+- [Evil Charts](https://evilcharts.com), in `src/components/evilcharts`. Copyright (c) Gurbinder
+- [UI Arc](https://uiarc.dev), in `src/components/arc`. Copyright (c) Elia Kuratli. The table keeps its columns on a phone and scrolls sideways
+- [Bencho](https://bencho.dev), in `src/components/bencho`. Copyright (c) Lorenzo Cabra. The time scrubber was changed into a dial for a percentage
+
+## Free components
+
+- [BoardUI](https://www.boardui.com), the dash meter in `src/components/boardui`
+- [Kobra](https://kobra.systems), the menu icon in `src/components/kobra`
 
 ## Libraries, MIT licence
 
 - [React](https://react.dev). Copyright (c) Meta Platforms, Inc. and affiliates
 - [Motion](https://motion.dev). Copyright (c) 2024 Motion B.V.
+- [Recharts](https://recharts.github.io). Copyright (c) 2015-present recharts
+- [Hugeicons](https://hugeicons.com), the free icon set
 - [Tailwind CSS](https://tailwindcss.com). Copyright (c) Tailwind Labs, Inc.
 - [tailwind-merge](https://github.com/dcastil/tailwind-merge). Copyright (c) 2021 Dany Castillo
 

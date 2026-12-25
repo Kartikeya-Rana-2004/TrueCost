@@ -20,7 +20,7 @@ An agent can make several model requests and tool calls before finishing a task.
 | V1 point predictor and calibrated budget | Frozen; final confirmation evaluation complete |
 | V2 feature and execution-risk experiments | Exploratory; no replacement for V1 promoted |
 | Completion feedback | SQLite ledger, validation, reports, export, and predictor adapter implemented |
-| Results page | Shows the saved confirmation runs; it does not predict new tasks |
+| Results page | Charts the saved confirmation runs and recalculates limits and margins on them; it does not predict new tasks |
 
 ## Results
 
