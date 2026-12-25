@@ -1,3 +1,5 @@
+import { usePhone } from "./ui/phone";
+import { token } from "./ui/token";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { ReferenceLine } from "recharts";
 import { EvilAreaChart } from "@/components/evilcharts/charts/recharts-area-chart";
@@ -18,13 +20,13 @@ export function Curve({ data, name, x, y, xLabel, mark, domain, yDomain = [0, 10
 }) {
   return (
     <div role="img" aria-label={label}>
-      <EvilAreaChart data={data} config={{ y: { label: name, colors: flat("#4a72ea") } }} className="h-64 w-full" chartProps={{ margin: { left: 0, right: 14, top: 10 } }}>
+      <EvilAreaChart data={data} config={{ y: { label: name, colors: flat("var(--accent)") } }} className="h-64 w-full" chartProps={{ margin: { left: 0, right: 14, top: 10 } }}>
         <EvilAreaChart.Grid strokeDasharray="0" />
         <EvilAreaChart.XAxis dataKey="x" type="number" domain={domain} tickFormatter={x} fontSize={14} minTickGap={36} />
         <EvilAreaChart.YAxis width={54} domain={yDomain} ticks={yTicks} tickFormatter={y} fontSize={14} />
         {tip((r) => r && xLabel(r.x), y, name)}
         <EvilAreaChart.Area dataKey="y" strokeVariant="solid" strokeWidth={2} areaProps={{ isAnimationActive: false } as never} />
-        {mark != null && <ReferenceLine x={mark} stroke="#f7f7f7" strokeWidth={1.5} />}
+        {mark != null && <ReferenceLine x={mark} stroke="var(--ink)" strokeWidth={1.5} />}
       </EvilAreaChart>
     </div>
   );
@@ -34,11 +36,11 @@ const BINS: [string, number, number][] = [["Under 50%", 0, 0.5], ["50% to 75%", 
 export const spreadOf = BINS.map(([name, a, b]) => ({ name, runs: RUNS.filter((r) => r.used / r.guess >= a && r.used / r.guess < b).length }));
 export function Histogram() {
   return (
-    <EvilBarChart layout="horizontal" data={spreadOf} config={{ runs: { label: "Runs", colors: flat("#4a72ea") } }} barRadius={4} className="h-80 w-full" chartProps={{ margin: { left: 0, right: 48, top: 0, bottom: 0 } }}>
+    <EvilBarChart layout="horizontal" data={spreadOf} config={{ runs: { label: "Runs", colors: flat("var(--accent)") } }} barRadius={4} className="h-80 w-full" chartProps={{ margin: { left: 0, right: 48, top: 0, bottom: 0 } }}>
       <EvilBarChart.XAxis hide />
       <EvilBarChart.YAxis dataKey="name" width={122} fontSize={15} interval={0} />
       <EvilBarChart.Tooltip />
-      <EvilBarChart.Bar dataKey="runs" barProps={{ barSize: 14, label: { position: "right", fill: "#f7f7f7", fontSize: 15 } } as never} />
+      <EvilBarChart.Bar dataKey="runs" barProps={{ barSize: 14, label: { position: "right", fill: "var(--ink)", fontSize: 15 } } as never} />
     </EvilBarChart>
   );
 }
@@ -58,19 +60,20 @@ export function Scatter({ kind }: { kind: number }) {
   useEffect(() => {
     if (!w) return;
     const el = canvas.current!, d = Math.min(devicePixelRatio || 1, 2), g = el.getContext("2d")!;
-    el.width = w * d; el.height = h * d; g.scale(d, d); g.font = `14px Geist, sans-serif`;
+    el.width = w * d; el.height = h * d; g.scale(d, d); g.font = `500 14px Geist, sans-serif`;
+    const inside = token("--accent"), over = token("--over");
     for (const t of TICKS) {
-      g.fillStyle = "#232325"; g.fillRect(px(t), 12, 1, h - B - 12); g.fillRect(L, py(t), w - L - 12, 1);
-      g.fillStyle = "#a0a0a3"; g.textAlign = "center"; g.fillText(short(t), Math.max(L + 10, px(t)), h - 10); g.textAlign = "right"; g.fillText(short(t), L - 8, py(t) + 5);
+      g.fillStyle = token("--line"); g.fillRect(px(t), 12, 1, h - B - 12); g.fillRect(L, py(t), w - L - 12, 1);
+      g.fillStyle = token("--soft"); g.textAlign = "center"; g.fillText(short(t), Math.max(L + 10, px(t)), h - 10); g.textAlign = "right"; g.fillText(short(t), L - 8, py(t) + 5);
     }
-    g.strokeStyle = "#77777b"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(px(100), py(100)); g.lineTo(px(60000), py(60000)); g.stroke();
+    g.strokeStyle = token("--used-soft"); g.lineWidth = 1.5; g.beginPath(); g.moveTo(px(100), py(100)); g.lineTo(px(60000), py(60000)); g.stroke();
     for (const r of runs) {
       const lit = kind < 0 || r.kind === kind;
-      g.globalAlpha = lit ? 0.8 : 0.08; g.fillStyle = r.held ? "#4a72ea" : "#e8743b";
+      g.globalAlpha = lit ? 0.8 : 0.08; g.fillStyle = r.held ? inside : over;
       g.beginPath(); g.arc(px(r.guess), py(r.used), lit && !r.held ? 4.5 : 3.4, 0, 7); g.fill();
     }
     g.globalAlpha = 1;
-    if (on) { g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.arc(px(on.guess), py(on.used), 7.5, 0, 7); g.stroke(); }
+    if (on) { g.strokeStyle = token("--ink"); g.lineWidth = 2; g.beginPath(); g.arc(px(on.guess), py(on.used), 7.5, 0, 7); g.stroke(); }
   });
   const find = (e: React.PointerEvent) => {
     const b = canvas.current!.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top;
@@ -101,7 +104,7 @@ export function Reliability() {
         const low = k.range[1] < 0.9;
         return (
           <li key={k.id}>
-            <span>{k.name}</span>
+            <span>{k.name}{low && <small className="low">Below the goal</small>}</span>
             <span className="track"><i className="goal" style={{ left: x(0.9) }} /><i className="span" style={{ left: x(k.range[0]), right: `calc(100% - ${x(k.range[1])})` }} /><i className="dot" style={{ left: x(k.share), background: low ? "var(--over)" : "var(--accent)" }} /></span>
             <span className="text-right">{pct(k.share, 1)} <small>{k.kept} of {k.n}</small></span>
           </li>);
@@ -113,23 +116,30 @@ export function Reliability() {
 
 /** Where the reserved tokens went. */
 export function Flow() {
+  const narrow = usePhone(860), most = Math.max(...kindStats.map((k) => k.runs.reduce((n, r) => n + r.budget, 0)));
   const { data, config } = useMemo(() => {
     const nodes = [{ name: "all" }, ...kindStats.map((k) => ({ name: k.id })), { name: "used" }, { name: "left" }], links: { source: number; target: number; value: number }[] = [];
     kindStats.forEach((k, i) => {
       const used = k.runs.reduce((s, r) => s + Math.min(r.used, r.budget), 0), left = k.runs.reduce((s, r) => s + Math.max(0, r.budget - r.used), 0);
       links.push({ source: 0, target: i + 1, value: used + left }, { source: i + 1, target: 9, value: used }, { source: i + 1, target: 10, value: left });
     });
-    const config = Object.fromEntries([["all", { label: "Reserved", colors: flat("#8b8e97") }], ...kindStats.map((k) => [k.id, { label: k.name, colors: flat("#63666f") }]), ["used", { label: "Used", colors: flat("#4a72ea") }], ["left", { label: "Left over", colors: flat("#44464d") }]]);
+    const config = Object.fromEntries([["all", { label: "Reserved", colors: flat("var(--guess)") }], ...kindStats.map((k) => [k.id, { label: k.name, colors: flat("var(--used-soft)") }]), ["used", { label: "Used", colors: flat("var(--accent)") }], ["left", { label: "Left over", colors: flat("var(--spare)") }]]);
     return { data: { nodes, links }, config };
   }, []);
+  if (narrow) return (
+    <ul className="flow-list num">{[...kindStats].sort((a, b) => b.budget * b.runs.length - a.budget * a.runs.length).map((k) => {
+      const used = k.runs.reduce((n, r) => n + Math.min(r.used, r.budget), 0), all = k.runs.reduce((n, r) => n + r.budget, 0);
+      return <li key={k.id}><p>{k.name}<span>{short(used)} used, {short(all - used)} left over</span></p><div className="flex h-3 gap-0.5" style={{ width: `${(all / most) * 100}%` }}><i className="rounded-l-[3px]" style={{ flex: used, background: "var(--accent)" }} /><i className="rounded-r-[3px]" style={{ flex: all - used, background: "var(--spare)" }} /></div></li>;
+    })}</ul>
+  );
   return (
-    <><p className="mt-0 mb-3 text-[0.9375rem] text-(--soft) md:hidden">Swipe sideways to see where they went.</p><div className="flow" tabIndex={0} role="region" aria-label="Where the reserved tokens went. Scroll sideways on a small screen.">
-      <EvilSankeyChart data={data} config={config} className="h-[40rem] w-full min-w-[46rem]" nodeWidth={10} nodePadding={38} sort={false} sankeyProps={{ margin: { left: 0, right: 110, top: 14, bottom: 14 } } as never}>
+    <div className="flow" role="img" aria-label="Where the reserved tokens went, by kind of task">
+      <EvilSankeyChart data={data} config={config} className="h-[40rem] w-full" nodeWidth={10} nodePadding={38} sort={false} sankeyProps={{ margin: { left: 0, right: 110, top: 14, bottom: 14 } } as never}>
         <EvilSankeyChart.Link variant="target" />
         <EvilSankeyChart.Node radius={3}><EvilSankeyChart.NodeLabel position="outside" showValues valueFormatter={(v) => short(v)} /></EvilSankeyChart.Node>
         <EvilSankeyChart.Tooltip />
       </EvilSankeyChart>
-    </div></>
+    </div>
   );
 }
 

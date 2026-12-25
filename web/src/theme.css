@@ -2,8 +2,13 @@
 /* Near-black page, soft gray panels, white and gray words. Blue is tokens used, orange is a broken budget. */
 :root {
   --face: "Geist", system-ui, sans-serif;
-  --bg: #090909; --panel: #131313; --wash: #1c1c1d; --ink: #f7f7f7; --soft: #a0a0a3; --line: #232325; --line-strong: #3a3a3d;
-  --accent: #4a72ea; --accent-deep: #2c459a; --on-accent: #ffffff; --over: #e8743b; --spare: #3b3d42; --good: #6fbf97;
+  --bg: #09090a; --panel: #121314; --wash: #1b1c1e; --ink: #f6f7f9; --soft: #9fa0a3; --line: #222325; --line-strong: #393a3d;
+  --accent: #4a72ea; --accent-deep: #2c459a; --on-accent: #ffffff; --over: #e8743b; --guess: #8b8e97; --used-soft: #6c6f78; --held: #2a2c31; --tab: #1c1d1f; --quiet: #919295; --spare: #3b3d42; --shadow-floating: 0 12px 32px rgb(4 6 16 / .6);
+  /* Panels fade from the first gray to the second, easing in and out. */
+  --top: #171719; --foot: #0f0f10;
+  --fall: linear-gradient(in oklab, var(--top), color-mix(in oklab, var(--top) 90%, var(--foot)) 19%, color-mix(in oklab, var(--top) 50%, var(--foot)) 50%, color-mix(in oklab, var(--top) 10%, var(--foot)) 81%, var(--foot));
+  --good: #6fbf97;
 }
 body { color-scheme: dark; }
 h1, h2, h3 { font-weight: 450; }
+h3.small { font-weight: 500; }

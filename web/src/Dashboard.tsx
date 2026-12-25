@@ -11,9 +11,9 @@ import { Key, BLUE, GRAY, ORANGE } from "./ui/kit";
 const { Bar, Grid, Tooltip, XAxis, YAxis } = EvilBarChart;
 const flat = (c: string[]) => ({ light: c, dark: c });
 const series = {
-  within: { label: "Used, inside budget", colors: flat(["#4a72ea", "#2f4aa6"]) },
-  over: { label: "Used, over budget", colors: flat(["#e8743b", "#a04a20"]) },
-  budget: { label: "Budget", colors: flat(["#4a4c53", "#2b2c30"]) },
+  within: { label: "Used, inside budget", colors: flat(["var(--accent)", "color-mix(in oklab, var(--accent) 65%, var(--bg))"]) },
+  over: { label: "Used, over budget", colors: flat(["var(--over)", "color-mix(in oklab, var(--over) 65%, var(--bg))"]) },
+  budget: { label: "Budget", colors: flat(["var(--spare)", "var(--held)"]) },
 };
 type Row = { name: string; within?: number; over?: number; budget: number; run?: number; kind?: number };
 
@@ -92,7 +92,7 @@ export function Dashboard() {
 
       <div className="desk-info" aria-live="polite">
         <h2 className="m-0 text-[1.1875rem]">One run</h2>
-        <p className="mt-2 mb-0 line-clamp-4 text-[0.9375rem] text-(--soft)">“{asked[run.task]}”</p>
+        <p className="mt-2 mb-0 text-[0.9375rem] text-(--soft)"><span className="hang line-clamp-4">“{asked[run.task]}”</span></p>
         <dl className="num mt-5 mb-0">
           {[["Kind", kinds[run.kind].name], ["Model", run.model ? "Qwen 14B" : "Qwen 7B"], ["Task from", sources[run.source]], ["Read", `${int(run.input)} tokens`], ["Wrote", `${int(run.output)} tokens`]].map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}
         </dl>
@@ -104,8 +104,8 @@ export function Dashboard() {
           <dl className="num mt-5 mb-0">{[["Predicted", run.guess], ["Budget", run.budget], ["Used", run.used]].map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{int(b as number)}</dd></div>)}</dl>
         </div>
         <div className="mt-5 border-t pt-5">
-          <h3 className="m-0 mb-1 text-[0.9375rem] text-(--soft)">Same task on each model</h3>
-          <ul className="num m-0 list-none p-0">{siblings.map((r) => <li key={r.id} className="flex justify-between py-1"><span>{MODELS[r.model].split(" (")[0]}</span><span className={r.held ? "" : "text-(--over)"}>{int(r.used)}</span></li>)}</ul>
+          <h3 className="small m-0 mb-1 text-[0.9375rem] text-(--soft)">Same task on each model</h3>
+          <ul className="num m-0 list-none p-0">{siblings.map((r) => <li key={r.id} className="flex justify-between py-1"><span>{MODELS[r.model].split(" (")[0]}</span><span className={r.held ? "" : "text-(--over)"}>{int(r.used)}{!r.held && ", over"}</span></li>)}</ul>
         </div>
       </div>
     </section>

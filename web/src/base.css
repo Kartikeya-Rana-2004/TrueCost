@@ -32,7 +32,7 @@
   --text-secondary: var(--soft); --text-muted: var(--soft); --accent-soft: var(--wash); --link-accent: var(--accent); --control-on: var(--accent);
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
   --text-xs: 0.8125rem; --text-sm: 0.9375rem; --radius-control: 8px; --radius-panel: 10px;
-  --border-strong: var(--line-strong); --surface-raised: #1a1a1b; --series-1: var(--accent); --accent-strong: var(--ink); --success: var(--accent); --warning: var(--over); --danger: var(--over);
+  --border-strong: var(--line-strong); --surface-raised: var(--wash); --series-1: var(--accent); --accent-strong: var(--ink); --success: var(--accent); --warning: var(--over); --danger: var(--over);
   --font-display: var(--face); --font-body: var(--face); --tracking-display: -0.03em; --tracking-body: 0; --leading-body: 1.5; --text-base: 1rem; --text-3xl: 2.25rem; --shadow-floating: 0 12px 32px rgb(0 0 0 / .5);
   /* Bencho */
   --bencho-fill-slab: transparent; --bencho-fill-on: var(--ink); --bencho-font-ui: var(--face); --bencho-signal: var(--accent);
@@ -46,6 +46,9 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--face); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
+/* The opening quote mark hangs outside the text, so the words line up with everything above and below. */
+.hang { display: block; margin-left: -.45em; padding-left: .45em; text-indent: -.45em; }
+code, pre, kbd, textarea { font-variant-numeric: slashed-zero; }
 a { color: inherit; text-underline-offset: 0.2em; }
 .link { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); transition: text-decoration-color 160ms; }
 .link:hover { text-decoration-color: currentColor; }
@@ -56,8 +59,8 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 46px; padding: 0 1.35rem; border-radius: 99px; font-weight: 500; font-size: 1rem; cursor: pointer; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); text-decoration: none; white-space: nowrap; transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background 160ms; }
 .btn:hover { background: var(--wash); }
 .btn:active { transform: scale(0.97); }
-.btn-main { background: #fff; border-color: #fff; color: #0a0a0a; }
-.btn-main:hover { background: #dcdcdc; }
+.btn-main { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn-main:hover { background: color-mix(in oklab, var(--ink) 86%, var(--bg)); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
 .t-text-swap { display: inline-block; transition: transform var(--text-swap-dur) var(--text-swap-ease), filter var(--text-swap-dur) var(--text-swap-ease), opacity var(--text-swap-dur) var(--text-swap-ease); }
@@ -69,8 +72,19 @@ a { color: inherit; text-underline-offset: 0.2em; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
 
+/* Small text gets a little more weight. In the base layer, so a heavier class still wins. */
+@layer base { small, .text-sm, .text-xs, [class*="text-[0.9"] { font-weight: 500; } }
+svg text:not([font-weight]), .ui-selc, .ui-selc *, .tms-hour, :is([class*="_column_"], [class*="_name_"], [class*="_value_"], [class*="_text_"], [class*="_itemLabel_"], [class*="_tipName_"]) { font-weight: 500; }
+
 /* AffectUI controls: use the page's typeface and a comfortable reading size. */
 [class^="ui-segc"], [class^="ui-selc"], [class*=" ui-segc"], [class*=" ui-selc"] { font-family: inherit; }
 .ui-segc { --ui-segc-fs: 1rem !important; --ui-segc-h: 44px !important; }
 .ui-selc { font-size: 1rem; }
 .dark .ui-tclc, .dark .ui-codec { --ui-tclc-code: var(--bg); --ui-codec-bg: var(--bg); }
+/* Options that don't fit on one row wrap. The sliding fill only knows one row, so the chosen option carries its own. */
+@media (max-width: 420px) {
+  .ui-segc, .ui-segc__scroller, .ui-segc__track { max-width: 100%; min-width: 0 !important; }
+  .ui-segc__track { flex-wrap: wrap; } .ui-segc__pill { display: none; }
+  .ui-segc__opt[data-active] { background: var(--ui-segc-fill); }
+  .ui-segc[data-variant="tray"] .ui-segc__opt[data-active] { background: var(--ui-segc-card); box-shadow: var(--ui-segc-card-shadow); }
+}

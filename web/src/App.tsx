@@ -24,7 +24,7 @@ export default function App() {
     <Shell>
       <main>
         <div className="wrap pt-32 sm:pt-40">
-          <h1 tabIndex={-1} className="m-0 text-[clamp(2.1rem,4.4vw,3.25rem)] leading-[1.16] font-normal tracking-[-0.035em] outline-none">Meet TrueCost<br /><span className="text-[#929295]">Token budgets for AI agents</span></h1>
+          <h1 tabIndex={-1} className="m-0 text-[clamp(2.1rem,4.4vw,3.25rem)] leading-[1.16] font-normal tracking-[-0.035em] outline-none">Meet TrueCost<br /><span className="text-(--quiet)">Token budgets for AI agents</span></h1>
           <p className="mt-6 mb-0 max-w-[56ch] text-[1.125rem] text-(--soft)">AI agents read and write text in small chunks called tokens, and every token takes computing time. TrueCost predicts how many a job will need and sets a limit before it starts.</p>
           <p className="mt-9 mb-0 flex flex-wrap items-center gap-x-8 gap-y-3"><a className="btn btn-main" href="#results">See the results</a><a className="link inline-flex min-h-11 items-center" href={REPLAY}>Watch recorded runs</a><a className="link inline-flex min-h-11 items-center text-(--soft)" href="#words">What the words mean</a></p>
         </div>
@@ -33,7 +33,7 @@ export default function App() {
         <OneRun />
 
         <Section id="results" title={`${tasksIn} of ${tasks.length} tasks stayed inside every budget`} lead={`TrueCost was tested once, on ${tasks.length} tasks it had never seen. Each ran four times: twice on each of two AI models. A task counts only if all four runs stayed inside their budgets, and the goal, set in advance, was 90%.`}>
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             <Panel className="waffle"><PanelHead title="Each square is one task" />
               <WaffleChart label="Tasks in the final test" unit="tasks" rows={15} columns={30} decimals={1} data={[{ key: "in", label: "All four runs inside", value: tasksIn, color: BLUE }, { key: "out", label: "At least one run went over", value: tasks.length - tasksIn, color: ORANGE }]} />
             </Panel>
@@ -95,14 +95,14 @@ function OneRun() {
   const r = example, top = Math.max(r.budget, r.used) * 1.02;
   return (
     <Section title="How it works, on one real request">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
         <div className="space-y-4 text-[1.0625rem] text-(--soft)">
-          <p>Someone asks the agent: <span className="text-(--ink)">“{asked[r.task]}.”</span></p>
+          <p>Someone asks the agent: <span className="hang text-(--ink)">“{asked[r.task]}.”</span></p>
           <p>Before it starts, TrueCost looks at the kind of task, the wording and which AI model will run it. From those it predicts the most likely number of tokens.</p>
           <p>Then it makes a second, more careful estimate and adds a {pct(MARGIN - 1, 1)} safety margin. That becomes the budget. A team can use it to hold back enough capacity without holding back far too much.</p>
         </div>
         <Panel><div className="num grid gap-6">
-          {([["Predicted before the run", r.guess, "#8b8e97"], ["Budget set before the run", r.budget, GRAY], ["Used by the run", r.used, BLUE]] as const).map(([name, v, c]) => (
+          {([["Predicted before the run", r.guess, "var(--guess)"], ["Budget set before the run", r.budget, GRAY], ["Used by the run", r.used, BLUE]] as const).map(([name, v, c]) => (
             <div key={name}><p className="m-0 mb-2 flex justify-between"><span>{name}</span><span><AnimatedNumber value={v} duration={0.8} /></span></p><div className="h-3 rounded-full" style={{ width: pct(v / top, 2), background: c }} /></div>))}
         </div><Read>The prediction missed by <b>{int(Math.abs(r.guess - r.used))} tokens</b>, and the run finished with <b>{int(r.budget - r.used)}</b> left in its budget.</Read></Panel>
       </div>
@@ -137,11 +137,11 @@ function TwoModels() {
   const max = 1, min = 0.7;
   return (
     <Section title="The larger AI model is easier to predict" lead={`The tasks ran on two sizes of the same AI model, Qwen2.5-Coder. For the larger one the average miss was ${int(models[1].mae)} tokens. For the smaller one it was ${int(models[0].mae)}.`}>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <Panel><PanelHead title="Average miss, in tokens" note="Lower is better. A line that falls means the larger model was easier to predict. Point at or tap one to name it." />
           <SlopeChart label="Average miss by kind of task" startLabel="Smaller" endLabel="Larger" highlightKey="coding" ranks={false} height={440} formatValue={int} data={kindStats.map((k) => ({ key: k.id, label: k.name, start: Math.round(k.byModel[0].miss), end: Math.round(k.byModel[1].miss) }))} /></Panel>
         <Panel><PanelHead title="Runs inside budget" note="A darker cell means more runs went over." />
-          <table className="grid-table num"><thead><tr><th>Kind</th><th>Smaller</th><th>Larger</th></tr></thead><tbody>{kindStats.map((k) => <tr key={k.id}><th scope="row">{k.name}</th>{k.byModel.map((m, i) => { const t = Math.max(0, Math.min(1, (m.held - min) / (max - min))); return <td key={i} style={{ background: `color-mix(in oklab, #4a72ea ${Math.round(12 + t * 74)}%, #131314)` }}>{pct(m.held, 1)}</td>; })}</tr>)}</tbody></table></Panel>
+          <table className="grid-table num"><thead><tr><th>Kind</th><th>Smaller</th><th>Larger</th></tr></thead><tbody>{kindStats.map((k) => <tr key={k.id}><th scope="row">{k.name}</th>{k.byModel.map((m, i) => { const t = Math.max(0, Math.min(1, (m.held - min) / (max - min))); return <td key={i} style={{ background: `color-mix(in oklab, var(--accent) ${Math.round(12 + t * 74)}%, var(--panel))` }}>{pct(m.held, 1)}</td>; })}</tr>)}</tbody></table></Panel>
       </div>
       <Read>The smaller model still stayed inside its budgets a little more often, {pct(models[0].row_budget_coverage, 1)} against {pct(models[1].row_budget_coverage, 1)}. It was given more room: {int(models[0].mean_budget)} tokens a run on average, against {int(models[1].mean_budget)}.</Read>
     </Section>
@@ -161,8 +161,8 @@ function Savings() {
       <Panel><PanelHead title="Average tokens held back for each run" note="All three were set on the same 450 practice tasks, then scored on the test." />
         <div className="num grid gap-7">{ways.map((w, i) => (
           <div key={w.name}><p className="m-0 mb-2 flex flex-wrap justify-between gap-x-6"><span>{w.name}</span><span className="text-(--soft)"><span className="text-(--ink)">{int(w.v.tokens_reserved)}</span> held back, {pct(w.v.tasks_inside, 1)} of tasks inside</span></p>
-            <div className="flex h-8 gap-0.5" style={{ width: pct(w.v.tokens_reserved / top, 2) }}><span className="rounded-l-[5px]" style={{ flex: w.v.tokens_reserved - w.v.tokens_reserved_and_unused, background: i === 2 ? BLUE : "#6c6f78" }} /><span className="rounded-r-[5px]" style={{ flex: w.v.tokens_reserved_and_unused, background: "#2b2c31" }} /></div></div>))}</div>
-        <div className="mt-6"><Key items={[["Used", BLUE], ["Held back and not used", "#2b2c31"]]} /></div>
+            <div className="flex h-8 gap-0.5" style={{ width: pct(w.v.tokens_reserved / top, 2) }}><span className="rounded-l-[5px]" style={{ flex: w.v.tokens_reserved - w.v.tokens_reserved_and_unused, background: i === 2 ? BLUE : "var(--used-soft)" }} /><span className="rounded-r-[5px]" style={{ flex: w.v.tokens_reserved_and_unused, background: "var(--held)" }} /></div></div>))}</div>
+        <div className="mt-6"><Key items={[["Used", BLUE], ["Held back and not used", "var(--held)"]]} /></div>
         <Read>A limit for each kind of task is the safest of the three, by {((limits.by_kind.tasks_inside - limits.truecost.tasks_inside) * 100).toFixed(1)} points, and holds back {pct(limits.by_kind.tokens_reserved / limits.truecost.tokens_reserved - 1)} more than TrueCost. This comparison was added after the final test, so read it as a description of these tasks.</Read>
       </Panel>
 
@@ -173,7 +173,7 @@ function Savings() {
           <div className="mt-5"><Curve data={curve} name="Runs that fit" domain={[0, 16000]} x={short} y={(v) => `${Math.round(v)}%`} xLabel={(v) => `Limit of ${int(v)}`} mark={cap} label="Share of runs that fit under one shared limit" /></div>
           <Read>TrueCost held back {int(limits.truecost.tokens_reserved)} tokens a run on average and {pct(limits.truecost.runs_inside, 1)} of runs fitted. A single limit of that size fits {pct(withCap(limits.truecost.tokens_reserved).runs, 1)}.</Read></Panel>
         <Panel><PanelHead title="What a run is made of" note="Tokens an agent reads count as much here as tokens it writes." />
-          <WaffleChart label="Tokens read and written" rows={10} columns={10} decimals={1} data={[{ key: "read", label: "Read by the agent", value: totals.read, color: BLUE }, { key: "write", label: "Written by the agent", value: totals.used - totals.read, color: "#8b8e97" }]} formatValue={(v) => int(v)} unit="tokens" />
+          <WaffleChart label="Tokens read and written" rows={10} columns={10} decimals={1} data={[{ key: "read", label: "Read by the agent", value: totals.read, color: BLUE }, { key: "write", label: "Written by the agent", value: totals.used - totals.read, color: "var(--guess)" }]} formatValue={(v) => int(v)} unit="tokens" />
           <Read>Across the test, agents read about six tokens for each one they wrote. An agent that makes several requests can read the same material again each time, which is why a long report costs so much more than a short question.</Read></Panel>
       </div>
 
@@ -200,7 +200,7 @@ function Margin() {
 }
 
 function Method() {
-  const parts = [["Learning", 2100, "#8b8e97", "TrueCost studied these to learn how task and model affect token use."], ["Setting the margin", 450, "#55585f", "These showed how far its budgets fell short, which gave the 13.7%."], ["Final test", 450, "var(--accent)", "Used once, after everything was locked. Every chart on this page uses these."]] as const;
+  const parts = [["Learning", 2100, "var(--guess)", "TrueCost studied these to learn how task and model affect token use."], ["Setting the margin", 450, "var(--line-strong)", "These showed how far its budgets fell short, which gave the 13.7%."], ["Final test", 450, "var(--accent)", "Used once, after everything was locked. Every chart on this page uses these."]] as const;
   return (
     <Section id="method" title="How it was tested" lead="A local agent worked through eight kinds of task on Penn State's Roar supercomputer. The 3,000 tasks were divided into three groups that never mixed.">
       <div className="flex h-16 gap-1" aria-hidden>{parts.map(([n, v, c]) => <span key={n} className="first:rounded-l-lg last:rounded-r-lg" style={{ flex: v, background: c }} />)}</div>
@@ -208,7 +208,7 @@ function Method() {
       <div className="mt-14 grid gap-5 lg:grid-cols-2">
         <Panel><PanelHead title="What it sees before a run" /><p className="m-0 text-(--soft)">The kind of task, where the task came from, its length, its wording and the AI model that will run it. It never sees anything that happens during the run. Failed runs stayed in the data as long as their token counts were complete.</p></Panel>
         <Panel><PanelHead title="Knowing the model matters" />
-          <div className="num grid gap-4">{([["Told which model will run", devMiss.absolute_basic, BLUE], ["Not told", devMiss.absolute_no_model, "#6c6f78"]] as const).map(([n, v, c]) => <div key={n}><p className="m-0 mb-1.5 flex justify-between"><span>{n}</span><span>{int(v)}</span></p><div className="h-3 rounded-full" style={{ width: pct(v / devMiss.absolute_no_model, 1), background: c }} /></div>)}</div>
+          <div className="num grid gap-4">{([["Told which model will run", devMiss.absolute_basic, BLUE], ["Not told", devMiss.absolute_no_model, "var(--used-soft)"]] as const).map(([n, v, c]) => <div key={n}><p className="m-0 mb-1.5 flex justify-between"><span>{n}</span><span>{int(v)}</span></p><div className="h-3 rounded-full" style={{ width: pct(v / devMiss.absolute_no_model, 1), background: c }} /></div>)}</div>
           <Read>Average miss in tokens during development, on the 2,100 learning tasks.</Read></Panel>
       </div>
     </Section>
@@ -230,7 +230,7 @@ function Numbers() {
   ];
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <Section id="numbers" title="All the numbers" lead={<>Choose a column heading to sort. Averages are per run.<span className="md:hidden"> Swipe the table sideways for the rest.</span></>}>
+    <Section id="numbers" title="All the numbers" lead={"Choose a column heading to sort. Averages are per run."}>
       <div className="table-box"><SortableDataTable rows={rows} columns={columns} rowKey="kind" defaultSort={{ key: "share", direction: "desc" }} caption="Results for each kind of task" /></div>
       <div id="words" className="scroll-mt-24 pt-20"><h3 className="m-0 mb-6 text-[1.5rem] tracking-[-0.02em]">What the words mean</h3>
         {words.map(([w, t], i) => (
